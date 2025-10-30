@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Dika — 11 Bulan Kita 🩷</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-1:#ffe6eb; --pink-2:#ffd9f0; --pink-3:#fff0f5; --accent:#d14f76; --text:#944563;
+    }
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, var(--pink-1), var(--pink-2), var(--pink-3));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    .container{width:100%;max-width:760px;padding:20px}
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 1.5rem;
+      max-width: 600px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+
+    h1{color:var(--accent);font-size:1.6rem;margin:0}
+    p{color:var(--text);line-height:1.6}
+
+    .controls{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    button{border:none;background:#ffc9de;color:#913f5a;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;transition:transform .18s,background .18s}
+    button:hover{transform:translateY(-3px);background:#ffd7ea}
+
+    .hidden{display:none}
+
+    /* page transitions */
+    .page{opacity:0;transform:translateY(20px);transition:opacity .45s ease, transform .45s ease}
+    .page.active{opacity:1;transform:translateY(0)}
+
+    /* reasons list */
+    .reason{background:linear-gradient(90deg,#fff6fb,#fff0f8);padding:12px;border-radius:10px;margin:8px 0;border:1px solid #ffd7ea}
+
+    /* typing effect */
+    .typing {font-family: inherit; font-size: 1rem; min-height: 3.2rem; white-space:pre-wrap}
+
+    /* photo gallery small */
+    .gallery{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+    .gallery img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:2px solid #ffb6c1;box-shadow:0 6px 14px rgba(0,0,0,0.07)}
+
+    footer{font-size:13px;color:#b97b91;padding:20px;text-align:center}
+
+    /* responsive */
+    @media (max-width:520px){.card{padding:16px}.gallery img{width:80px;height:80px}}
+    /* Mobile first improvements */
+    @media (max-width: 600px) {
+      .card {
+        margin-top: 1rem;
+        padding: 1rem;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      p.message {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Smooth page transitions */
+    .page {
+      margin-top: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease-in-out;
+    }
+    .page.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  /* Jelly bubble button */
+    button {
+      transition: transform 0.2s;
+    }
+    button:active {
+      transform: scale(0.92) rotate(-1deg);
+    }
+
+    /* Glitter hover effect */
+    .glitter:hover {
+      position: relative;
+      overflow: hidden;
+    }
+    .glitter:hover::after {
+      content: "";
+      position: absolute;
+      top: -100%; left: -100%;
+      width: 300%; height: 300%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+      animation: glitterMove 1.3s linear forwards;
+    }
+    @keyframes glitterMove {
+      to { transform: translate(100%,100%); opacity: 0; }
+    }
+
+    /* Smooth hearts animation for page switch */
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      animation: popHeart 1.2s ease forwards;
+    }
+    @keyframes popHeart {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(-80px) scale(1.4); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+  <canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:2000"></canvas>
+  <div class="container">
+
+    <!-- PAGE 1 -->
+    <section id="page1" class="card page active">
+      <h1>Untuk Dika 💗 — 11 Bulan Kita</h1>
+      <p id="p1">Dika, 11 bulan ini kita udah lewat banyak hal bareng. Ada tawa, ada nangis, tapi semuanya jadi momen indah yang aku simpan baik‑baik. Makasih ya udah selalu sabar, udah mau bertahan sama aku. Aku mau terus belajar jadi yang lebih baik buat kamu. 🫶💕</p>
+      <div class="controls">
+        <input id="upload" type="file" accept="image/*" multiple style="display:none">
+        <button onclick="document.getElementById('upload').click()">Tambah Foto 📸</button>
+        <button id="playToggle">Putar Musik 🎵</button>
+        <button onclick="startConfetti()">Surprise ✨</button>
+        <button onclick="goto(2)">Lanjut ➜</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page2" class="card page">
+      <h1>Tentang Dika 😆💫</h1>
+      <p>Ringkasan singkat: Dika itu tengil, random, kadang ngeselin tapi ngangenin. Dia selalu bisa bikin hari aku lebih warna-warni — dari jokes acak sampai perhatian kecil yang bikin hati meleleh.</p>
+      <div style="margin-top:10px">
+        <div class="reason">Tengil: suka godain aku tiba-tiba, bikin gemas tapi ngeselin.</div>
+        <div class="reason">Random: ide-idenya nggak terduga, jadi seru tiap hari.</div>
+        <div class="reason">Lucu & hangat: cara kamu perhatian bikin nyaman.</div>
+      </div>
+      <div class="controls">
+        <button onclick="goto(1)">⬅ Kembali</button>
+        <button onclick="goto(3)">Lanjut ➜</button>
+        <button onclick="startConfetti()">Love Shower 💖</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Harapan Kita -->
+    <section id="page3" class="card page">
+      <h1>Harapan Kita 🌷</h1>
+      <p>Harapanku sederhana: kita tetap jujur, ga ada ruang buat orang ketiga, dan selalu setia bareng melewati susah & senang. Aku pilih kamu, hari ini dan nanti.</p>
+      <div class="controls">
+        <button onclick="goto(2)">⬅ Kembali</button>
+        <button onclick="goto(4)">Lanjut ➜</button>
+        <button onclick="startConfetti()">Confetti Cinta 💕</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Alasan Kenapa Aku Sayang Dika -->
+    <section id="page4" class="card page">
+      <h1>Alasan Kenapa Aku Sayang Dika 💖</h1>
+      <div id="reasonsWrap">
+        <!-- reasons will show one by one -->
+      </div>
+      <div class="controls">
+        <button onclick="goto(3)">⬅ Kembali</button>
+        <button id="nextReason">Klik untuk alasan selanjutnya 💞</button>
+        <button onclick="goto(5)">Lanjut ➜</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Doa & Janji Kita -->
+    <section id="page5" class="card page">
+      <h1>Doa & Janji Kita ✨</h1>
+      <div class="typing" id="typingArea">Tekan "Buka Janji" untuk melihat pesan penuh dari aku.</div>
+      <div class="controls" style="margin-top:12px">
+        <button onclick="goto(4)">⬅ Kembali</button>
+        <button id="openPromise">Buka Janji ❤️</button>
+        <button onclick="startConfetti()">Rayakan 🎉</button>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>dibuat dengan cinta untuk Dika — 11 month yang indah 💖</footer>
+
+  <!-- hidden YouTube embed (autoplay & loop) -->
+  <div style="display:none">
+    <iframe id="ytframe" width="0" height="0" src="https://www.youtube.com/embed/tGv7CUutzqU?autoplay=1&loop=1&playlist=tGv7CUutzqU" frameborder="0" allow="autoplay"></iframe>
+  </div>
+
+  <script>
+    // Simple page navigation with fade/slide
+    const pages = [...document.querySelectorAll('.page')];
+    function goto(n){
+      pages.forEach(p=>p.classList.remove('active'));
+      const el = document.getElementById('page'+n);
+      if(!el) return;
+      el.classList.add('active');
+      // background tint per page
+      if(n===1) document.body.style.background = 'linear-gradient(to bottom, var(--pink-1), var(--pink-2), var(--pink-3))';
+      if(n===2) document.body.style.background = 'linear-gradient(to bottom, #fff7f9, #fff0f8, #fff8fb)';
+      if(n===3) document.body.style.background = 'linear-gradient(to bottom, #fff1f6, #fff6fa, #fff9fc)';
+      if(n===4) document.body.style.background = 'linear-gradient(to bottom, #fff8f9, #fff0f4, #fff7fb)';
+      if(n===5) document.body.style.background = 'linear-gradient(to bottom, #fffafc, #fff4fb, #fff9fc)';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // init: show page1 active
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById('page1').classList.add('active');
+
+    // Gallery upload
+    const upload = document.getElementById('upload');
+    const gallery = document.getElementById('gallery');
+    upload.addEventListener('change', e=>{
+      const files = Array.from(e.target.files).slice(0,8);
+      files.forEach(file=>{
+        const r = new FileReader();
+        r.onload = ev=>{
+          const img = document.createElement('img'); img.src = ev.target.result; gallery.appendChild(img);
+        };
+        r.readAsDataURL(file);
+      });
+    });
+
+    // Music toggle (also keeps yt embed playing in background automatically)
+    const playToggle = document.getElementById('playToggle');
+    let musicOn = true;
+    playToggle.addEventListener('click', ()=>{
+      // hide/show iframe to stop/start might be blocked; instead just toggle visibility and inform user
+      musicOn = !musicOn;
+      playToggle.textContent = musicOn? 'Putar Musik 🎵' : 'Hentikan Musik 🔇';
+      // Note: autoplay from YouTube may be blocked by browser; user gesture helps.
+      const frame = document.getElementById('ytframe');
+      if(frame){
+        // cannot reliably control iframe playback without postMessage + API; we rely on autoplay embed
+      }
+    });
+
+    // Confetti hearts implementation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+    function resize(){canvas.width = innerWidth; canvas.height = innerHeight}
+    addEventListener('resize', resize); resize();
+    function startConfetti(){
+      for(let i=0;i<80;i++) hearts.push({x:Math.random()*canvas.width,y:canvas.height+Math.random()*200,size:8+Math.random()*16,vy:2+Math.random()*3,rot:Math.random()*6,hue:320+Math.random()*40});
+      if(!window._confettiRunning) {window._confettiRunning=true; requestAnimationFrame(runConfetti)}
+      setTimeout(()=>{hearts=[]},3500);
+    }
+    function drawHeart(x,y,size,hue,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.moveTo(0,-size/2);ctx.bezierCurveTo(size*0.5,-size,size,-size*0.2,0,size);ctx.bezierCurveTo(-size,-size*0.2,-size*0.5,-size,0,-size/2);ctx.closePath();ctx.fillStyle=`hsl(${hue},80%,70%)`;ctx.fill();ctx.restore();}
+    function runConfetti(){ctx.clearRect(0,0,canvas.width,canvas.height);hearts.forEach((h,i)=>{h.y-=h.vy;h.rot+=0.03;drawHeart(h.x,h.y,h.size,h.hue,h.rot)});hearts=hearts.filter(h=>h.y>-40); if(hearts.length>0) requestAnimationFrame(runConfetti); else window._confettiRunning=false}
+
+    // PAGE 4: reasons
+    const reasons = [
+  'Dika selalu bikin aku ngerasa dihargai & dicintai — kamu bikin aku merasa jadi versi terbaik diri aku.',
+  'Cara kamu ngedengerin aku tuh spesial banget, bukan cuma dengerin… tapi kamu ngerti & nerima aku.',
+  'Kamu selalu ada, bahkan saat aku lagi sulit dipahami & susah di-handle — terima kasih udah sabar selalu.',
+  'Kamu bikin aku ngerasa di rumah meskipun jauh, hati aku selalu pulang ke kamu.',
+  'Kamu ngeselin tapi aku sayang banget wkwk.',
+  'Kalo bukan kamu, aku gabakal betah sejauh ini.',
+  'Kamu bikin aku ngerasa aman kaya lagi dipeluk dunia.',
+  'Aku bisa jadi diriku sendiri di depan kamu.',
+];
+
+    const reasonsWrap = document.getElementById('reasonsWrap');
+    let reasonIndex = 0;
+    function showNextReason(){
+      if(reasonIndex >= reasons.length) { reasonIndex = 0; }
+      const el = document.createElement('div'); el.className='reason'; el.textContent = reasons[reasonIndex++];
+      reasonsWrap.appendChild(el); el.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    document.getElementById('nextReason').addEventListener('click', showNextReason);
+    // preload first reason
+    // showNextReason();
+
+    // PAGE 5: typing effect for promises
+    const typingArea = document.getElementById('typingArea');
+    const openPromise = document.getElementById('openPromise');
+    const promiseText = `Aku janji akan selalu setia sama kamu, nggak kasih ruang buat orang ketiga. Aku janji akan jaga komunikasi, jujur, dan berusaha setiap hari supaya kita bahagia.
+
+Aku mau kita tumbuh bareng: dukung mimpi kamu, saling belajar, dan jadi tim terbaik buat satu sama lain. Kalau susah, kita hadapi bareng. Kalau senang, kita rayakan bareng. Aku sayang kamu, Dika. ❤️`;
+    function typeText(text,el,delay=30){
+      el.textContent=''; let i=0; const t = setInterval(()=>{el.textContent += text[i++] || ''; if(i>text.length){clearInterval(t)}} ,delay);
+    }
+    openPromise.addEventListener('click', ()=>{typeText(promiseText,typingArea,24); startConfetti();});
+
+    // small UX: show first reason when reaching page4
+    const obs = new MutationObserver(()=>{ if(document.getElementById('page4').classList.contains('active') && reasonsWrap.children.length===0) showNextReason(); });
+    obs.observe(document.getElementById('page4'),{attributes:true,attributeFilter:['class']});
+
+    // optional: keyboard navigation
+    document.addEventListener('keydown', e=>{
+      if(e.key==='ArrowRight'){ const idx = pagesIndex(); if(idx<5) goto(idx+1); }
+      if(e.key==='ArrowLeft'){ const idx = pagesIndex(); if(idx>1) goto(idx-1); }
+    });
+    function pagesIndex(){ for(let i=1;i<=5;i++){ if(document.getElementById('page'+i).classList.contains('active')) return i } return 1 }
+
+    // ensure page elements exist as active class handling
+    function ensureActiveInit(){for(let i=1;i<=5;i++){const el=document.getElementById('page'+i); if(!el) continue; if(el.classList.contains('active')) el.classList.add('active');}}
+    ensureActiveInit();
+
+    // start: play YouTube embed may be blocked until user gesture; we rely on user clicking play toggle or any interaction
+  </script>
+<script>
+// Heart pop animation on page switch
+function popHearts() {
+  for (let i = 0; i < 6; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-pop';
+    h.textContent = '💗';
+    h.style.left = (window.innerWidth/2 + (Math.random()*80-40)) + 'px';
+    h.style.top = (window.innerHeight/2 + (Math.random()*40-20)) + 'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1200);
+  }
+}
+// Trigger hearts when navigating pages (wrap existing page change call name if needed)
+window.addEventListener('page-switch', popHearts);
+</script>
+</body>
+</html>
